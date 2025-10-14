@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Street Ice — Joyería urbana</title>
+  <meta name="description" content="Street Ice: joyería urbana, collares, anillos y accesorios con estilo callejero.">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --accent:#60a5fa; /* blue */
+      --muted:#94a3b8;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max-width:1200px;
+      --gutter:20px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,var(--bg),#071024); color:#e6eef8; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      display:flex; align-items:flex-start; justify-content:center; padding:24px;
+      font-size:16px; line-height:1.4;
+    }
+    .container{width:100%; max-width:var(--max-width)}
+
+    /* Header */
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:28px}
+    .brand{display:flex; align-items:center; gap:12px}
+    .logo{width:54px; height:54px; border-radius:12px; background:linear-gradient(135deg,#fff 0%, #bfe1ff 60%); color:#072; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:18px; color:#082034}
+    .site-title{font-size:18px; font-weight:700}
+    nav{display:flex; gap:16px; align-items:center}
+    nav a{color:var(--muted); text-decoration:none; font-weight:600}
+    .cta{background:var(--accent); color:#05233a; padding:10px 14px; border-radius:10px; font-weight:700; text-decoration:none}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center; margin-bottom:28px}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); padding:28px; border-radius:var(--radius); box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+    .hero h1{font-size:32px; margin:0 0 8px}
+    .hero p{color:var(--muted); margin:0 0 18px}
+    .hero .actions{display:flex; gap:12px}
+    .btn{padding:10px 14px; border-radius:10px; background:transparent; border:1px solid rgba(255,255,255,0.06); color:inherit; font-weight:700; cursor:pointer}
+    .btn.primary{background:var(--accent); color:#05233a; border:0}
+
+    .hero-preview{display:grid; gap:12px}
+    .preview-img{height:260px; border-radius:12px; background:linear-gradient(135deg,#083358,#042034); display:flex; align-items:flex-end; padding:16px}
+    .preview-tag{background:var(--glass); padding:6px 10px; border-radius:10px; color:var(--muted); font-weight:700}
+
+    /* Product Grid */
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:28px}
+    .card{background:var(--card); padding:14px; border-radius:14px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+    .product-image{height:180px; border-radius:10px; background:linear-gradient(135deg,#0f3a5a,#022036); display:flex; align-items:center; justify-content:center; font-weight:700}
+    .product-title{margin:10px 0 6px; font-weight:700}
+    .product-desc{color:var(--muted); font-size:14px; margin:0 0 12px}
+    .price-row{display:flex; align-items:center; justify-content:space-between}
+
+    /* Footer */
+    footer{margin-top:10px; color:var(--muted); display:flex; justify-content:space-between; gap:8px; align-items:center}
+
+    /* Responsive */
+    @media (max-width:1024px){
+      .hero{grid-template-columns:1fr 320px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:640px){
+      body{padding:16px}
+      header{flex-direction:column; align-items:flex-start}
+      nav{display:none}
+      .mobile-menu-toggle{display:block}
+      .hero{grid-template-columns:1fr;}
+      .hero-preview{order:-1}
+      .grid{grid-template-columns:1fr}
+      .logo{width:48px;height:48px}
+      .site-title{font-size:16px}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .row{display:flex; gap:12px; align-items:center}
+    input,textarea{background:transparent; border:1px solid rgba(255,255,255,0.06); padding:10px; border-radius:8px; color:inherit}
+
+    /* modal */
+    .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(2,6,23,0.6);}
+    .modal.open{display:flex}
+    .modal .box{width:min(920px,94%); background:linear-gradient(180deg,#071028,#071a2b); border-radius:16px; padding:20px}
+/* 🔧 Ajuste global para todas las imágenes dentro de productos */
+.producto img,
+section img {
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  display: block;
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+/* Si querés que todas las imágenes tengan una altura fija */
+.producto img {
+  height: 260px;
+}
+
+  
+/* 📱 Correcciones para vista móvil */
+@media (max-width: 640px) {
+  body {
+    display: block;
+    padding: 16px;
+  }
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+  }
+  header, section, footer {
+    width: 100%;
+    text-align: center;
+  }
+  header .brand {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero, .grid {
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+      <div class="logo" style="background:none; padding:0;">
+  <img src="logo-streetice.jpeg" 
+       alt="Street Ice Logo" 
+       style="width:85px; height:85px; border-radius:10px; object-fit:cover; display:block;">
+</div>
+        <div>
+          <div class="site-title">Street Ice</div>
+          <div class="muted" style="font-size:13px">Joyería urbana — estilo y actitud</div>
+        </div>
+      </div>
+
+      <nav aria-label="Navegación principal">
+        <a href="#coleccion">Colección</a>
+        <a href="#sobre">Sobre</a>
+        <a class="cta" href="#comprar">Comprar</a>
+      </nav>
+
+      <button class="mobile-menu-toggle btn" aria-expanded="false" onclick="toggleMobileMenu(event)">Menú</button>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-card">
+        <h1>Street Ice — Joyería con actitud</h1>
+        <p>Collares, anillos y aritos para el uso diario en tu vida.</p>
+        <div class="actions">
+          <button class="btn primary" onclick="scrollToSection('coleccion')">Ver colección</button>
+                 </div>
+
+        <div style="margin-top:18px">
+          <strong>Novedad:</strong>
+          <div class="muted" style="margin-top:6px">Colección de aritos con "Cruz", diseños en negro, plateado y dorado.</div>
+        </div>
+      </div>
+
+     <div class="hero-preview">
+  <div class="preview-img" style="
+    height: 260px;
+    border-radius: 12px;
+    display: flex;
+    align-items: flex-end;
+    padding: 16px;
+    background-image: url('WhatsApp Image 2025-10-05 at 4.16.24 PM (1).jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  ">
+    <div style="text-align:left; background:rgba(0,0,0,0.45); padding:10px; border-radius:8px;">
+      <div class="preview-tag">Oferta limitada</div>
+      <h3 style="margin:8px 0 0; color:#fff;">Bolsitas para tus joyas</h3>
+      <div class="muted">Bolsitas de gamuza con la compra de productos</div>
+    </div>
+  </div>
+</div>
+    </section>
+
+    <!-- Productos -->
+    <section id="coleccion">
+      <h2 style="margin:0 0 12px">Colección destacada</h2>
+      <div class="grid">
+        <!-- producto 1 -->
+        <article class="card" aria-labelledby="p1">
+          <img src="WhatsApp-Image-2025-10-05-at-4.16.12-PM.jpeg" alt="Anillo Street Ice">
+
+          <h3 id="p1" class="product-title">Anillo con Líneas Doradas</h3>
+          <p class="product-desc">Anillo sólido plateado con 2 fanjas doradas y pulido.</p>
+                 </article>
+
+        <!-- producto 2 -->
+        <article class="card" aria-labelledby="p2">
+          <img src="WhatsApp Image 2025-10-05 at 5.39.18 PM.jpeg" alt="Cadena Street Ice">
+          <h3 id="p2" class="product-title">Collar "Eslabones de Serpiente"</h3>
+          <p class="product-desc">Cadena con eslabones aplastados con diseño de serpiente.</p>
+                </article>
+
+        <!-- producto 3 -->
+        <article class="card" aria-labelledby="p3">
+         <div class="product-image">
+  <img src="WhatsApp-Image-2025-10-05-at-5.39.18-PM.jpeg" 
+       alt="Aritos dorados Street Ice"
+       style="width:100%; height:180px; object-fit:cover; border-radius:10px;">
+</div>          <h3 id="p3" class="product-title">Aritos Dorados</h3>
+          <p class="product-desc">Aritos dorados con cruz, sin cruz y rectos.</p>
+                 </article>
+
+        <!-- producto 4 -->
+        <article class="card" aria-labelledby="p4">
+         <img src="images.img4.jpeg" alt="Anillo plateado con franja negra">
+          <h3 id="p4" class="product-title">Anillo con Franja Negra</h3>
+          <p class="product-desc">Nillo plateado con una pranja negra en medio.</p>
+                 </article>
+
+        <!-- producto 5 -->
+        <article class="card" aria-labelledby="p5">
+          <img src="images.img5.jpeg" alt="Cadena plateada Street Ice">
+          <h3 id="p5" class="product-title">Collar "Tourbillon"</h3>
+          <p class="product-desc">Collar plateado con eslabones en diseño enroscado.</p>
+                 </article>
+
+        <!-- producto 6 -->
+        <article class="card" aria-labelledby="p6">
+          <img src="images.img6.jpeg" alt="Anillo acero Street Ice">
+          <h3 id="p6" class="product-title">Anillo Plateado</h3>
+          <p class="product-desc">Anillo plateado básico sin diseños.</p>
+         
+      </div>
+    </section>
+
+    <!-- Sobre -->
+    <section id="sobre" style="margin-bottom:18px">
+      <h2>Sobre Street Ice</h2>
+      <p class="muted">Somos una marca independiente dedicada a vender joyería con un enfoque urbano. Piezas en pequeñas tandas para garantizar calidad y exclusividad.</p>
+    </section>
+
+   <!-- Información de contacto y ubicación -->
+<section id="informacion" style="text-align:center; padding:40px 20px; background-color:#0f1724; color:white;">
+  <h2 style="font-size:1.6rem; margin-bottom:15px; color:#e5e5e5;">
+    Para poder ubicarnos y comprar nuestros productos contactándonos a través de Instagram, TikTok o WhatsApp.
+  </h2>
+  <p style="font-size:1.1rem; color:#bdbdbd; max-width:700px; margin:0 auto;">
+    Nos ubicamos en <strong>Villa Carlos Paz</strong>, <strong>San Nicolás</strong>, <strong>Sol y Río</strong> y <strong>Mayu Sumaj</strong>.
+  </p>
+</section>
+
+    <footer>
+      <div>© <span id="year"></span> Street Ice</div>
+      <div class="muted">Hecho con ❤️ ·</div>
+    </footer>
+  </div>
+
+
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="box">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:8px">
+        <h3 style="margin:0">Catálogo</h3>
+        <button class="btn" onclick="closeModal()">Cerrar</button>
+      </div>
+      <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:12px">
+        <div style="background:linear-gradient(135deg,#08283a,#021024); padding:12px; border-radius:10px">Detalle 1</div>
+        <div style="background:linear-gradient(135deg,#08283a,#021024); padding:12px; border-radius:10px">Detalle 2</div>
+        <div style="background:linear-gradient(135deg,#08283a,#021024); padding:12px; border-radius:10px">Detalle 3</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // small JS utilities
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+    function toggleMobileMenu(e){
+      const btn = e.currentTarget;
+      const nav = document.querySelector('nav');
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      if(nav.style.display === 'flex') nav.style.display = 'none'; else nav.style.display = 'flex';
+      // simple inline mobile menu toggle
+    }
+
+    function openModal(){
+      const m = document.getElementById('modal'); m.classList.add('open'); m.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      const m = document.getElementById('modal'); m.classList.remove('open'); m.setAttribute('aria-hidden','true');
+    }
+
+    window.addEventListener('click',(e)=>{ if(e.target === document.getElementById('modal')) closeModal(); });
+
+    // basic cart (in-memory)
+    const cart = [];
+    function addToCart(name,price){ cart.push({name,price}); alert(name + ' añadido al carrito. Total items: ' + cart.length); }
+
+    // contact form (fake)
+    function submitContact(){
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      const status = document.getElementById('contact-status');
+      if(!name||!email||!msg){ status.textContent='Completa todos los campos.'; return }
+      // aquí conectarías con tu backend. Simulamos envío.
+      status.textContent = 'Enviando...';
+      setTimeout(()=>{ status.textContent = 'Mensaje enviado. ¡Gracias!'; document.getElementById('name').value=''; document.getElementById('email').value=''; document.getElementById('message').value=''; }, 800);
+    }
+  </script>
+</body>
+</html>
+<!-- Redes sociales Street Ice -->
+<div class="streetice-socials" style="text-align:center; margin-top:30px;">
+  <style>
+    .streetice-socials a {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      background:var(--social-bg, #0b1220);
+      color:var(--social-color, #60a5fa);
+      padding:8px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:600;
+      margin:4px;
+      transition:background 0.2s, transform 0.2s, color 0.2s;
+    }
+    .streetice-socials a:hover {
+      background:var(--social-hover, #122035);
+      transform:translateY(-2px);
+    }
+    .streetice-socials svg {
+      width:20px;
+      height:20px;
+      fill:currentColor;
+    }
+
+    /* 🌞 Modo claro */
+    @media (prefers-color-scheme: light) {
+      :root {
+        --social-bg: #f1f5f9;
+        --social-hover: #e2e8f0;
+        --social-color: #2563eb;
+      }
+    }
+
+    /* 🌚 Modo oscuro */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --social-bg: #0b1220;
+        --social-hover: #122035;
+        --social-color: #60a5fa;
+      }
+    }
+  
+/* 📱 Correcciones para vista móvil */
+@media (max-width: 640px) {
+  body {
+    display: block;
+    padding: 16px;
+  }
+  .container {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    text-align: center;
+  }
+  header, section, footer {
+    width: 100%;
+    text-align: center;
+  }
+  header .brand {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero, .grid {
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+</style>
+
+  <a href="https://www.instagram.com/_streetice_?igsh=bXE2a2k0MG1zNnpj" target="_blank" title="Instagram">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm0 2h10c1.7 0 3 1.3 3 3v10c0 1.7-1.3 3-3 3H7c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3zm10 1a1 1 0 100 2 1 1 0 000-2zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/></svg>
+    Instagram
+  </a>
+
+  <a href="https://www.tiktok.com/@_streetice_?_t=ZM-90K2wfP6PbU&_r=1" target="_blank" title="TikTok">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12.75 2c.3 1.9 1.7 3.5 3.5 4v3.3a7 7 0 11-6-3.2v3a4 4 0 104 4V2h-1.5z"/></svg>
+    TikTok
+  </a>
+
+  <a href="https://wa.me/5493541687978" target="_blank" title="WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 3.5A10.4 10.4 0 0 0 3.7 19.7L2 22l2.3-.6A10.4 10.4 0 1 0 20 3.5zM12 20a8 8 0 0 1-4.1-1.1l-.3-.2-2.5.7.7-2.4-.2-.3A8 8 0 1 1 12 20zm4.2-5.7c-.2-.1-1.3-.6-1.5-.7-.2-.1-.4-.1-.6.1-.2.2-.6.7-.7.9-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.7-1.2-1.5-1.4-1.8-.1-.2 0-.4.1-.5.1-.1.2-.3.3-.4.1-.1.1-.2.2-.4.1-.2 0-.3 0-.4 0-.1-.6-1.4-.8-1.9-.2-.4-.4-.3-.6-.3h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.3c.1.2 1.6 2.5 3.8 3.4 2.2.9 2.2.6 2.6.6.4 0 1.3-.5 1.5-1 .2-.5.2-.9.1-1z"/></svg>
+    +54 9 3541 68-7978
+  </a>
+</div>
